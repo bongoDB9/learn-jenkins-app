@@ -2,10 +2,21 @@ pipeline {
     agent any
 
     stages {
-        stage('testrun') {
+        stage('build') {
+            agent{
+                docker{
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
+            }
             steps {
                 sh '''
-                    uname -r
+                    ls -lah
+                    node --version
+                    npm --version
+                    npm ci   #used instead of npm install
+                    npm run build
+                    ls -lah
                 '''
             }
         }
