@@ -31,6 +31,7 @@ pipeline {
                 sh '''
                     echo 'Test stage'
                     test -f ./build/index.html
+                    echo 'Running the test now'
                     npm test
                 '''
             }
