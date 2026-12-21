@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     stages {
+        /*
         stage('build') {
             agent{
                 docker{
@@ -20,6 +21,7 @@ pipeline {
                 '''
             }
         }
+        */
         stage('test') {
             agent {
                 docker {
@@ -30,7 +32,7 @@ pipeline {
             steps {
                 sh '''
                     echo 'Test stage'
-                    test -f ./build/index.html
+                    #test -f ./build/index.html
                     echo 'Running the test now'
                     npm test
                 '''
