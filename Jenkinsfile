@@ -20,6 +20,7 @@ pipeline {
                     ls -lah
                 '''
             }
+        }    
      /*
         stage('test') {
             agent {
@@ -68,7 +69,6 @@ pipeline {
                 '''
             }
         }
-    }
     }  
 
     post {
