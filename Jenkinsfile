@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-    /*
+    
         stage('build') {
             agent{
                 docker{
@@ -21,7 +21,7 @@ pipeline {
                 '''
             }
         }
-     */  
+      
         stage('test') {
             agent {
                 docker {
@@ -50,7 +50,7 @@ pipeline {
                 sh '''
                     npm install serve
                     npm audit fix --force
-                    server -s build &
+                    serve -s build &
                     sleep 10
                     npx playwright test
                 '''
