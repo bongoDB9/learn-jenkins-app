@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-        /*
+    
         stage('build') {
             agent{
                 docker{
@@ -21,7 +21,7 @@ pipeline {
                 '''
             }
         }
-        */
+       
         stage('test') {
             agent {
                 docker {
@@ -35,6 +35,21 @@ pipeline {
                     #test -f ./build/index.html
                     echo 'Running the test now'
                     npm test
+                '''
+            }
+        }
+        stage('E2E') {
+            agent {
+                docker {
+                    image 'mcr.microsoft.com/playwright:v1.66.0-noble'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh '''
+                    npm install -g serve
+                    server -s build
+                    npx playwright test
                 '''
             }
         }
