@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-    
+    /*
         stage('build') {
             agent{
                 docker{
@@ -21,7 +21,7 @@ pipeline {
                 '''
             }
         }
-      
+      */
         stage('test') {
             agent {
                 docker {
@@ -48,7 +48,7 @@ pipeline {
             steps {
                 sh '''
                     npm install serve
-                    npx serve -s build &
+                    serve -s build &
                     sleep 10
                     npx playwright test
                 '''
