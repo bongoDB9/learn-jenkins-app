@@ -41,7 +41,7 @@ pipeline {
         stage('E2E') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.66.0-noble'
+                    image 'mcr.microsoft.com/playwright:v1.66.1-noble'
                     alwaysPull false
                     reuseNode true
                 }
@@ -49,8 +49,7 @@ pipeline {
             steps {
                 sh '''
                     npm install serve
-                    npm audit fix --force
-                    serve -s build &
+                    npx serve -s build &
                     sleep 10
                     npx playwright test
                 '''
