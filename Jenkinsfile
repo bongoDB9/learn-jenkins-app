@@ -49,6 +49,7 @@ pipeline {
             steps {
                 sh '''
                     npm install serve
+                    npm audit fix --force
                     server -s build &
                     sleep 10
                     npx playwright test
