@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-    /*
+    
         stage('build') {
             agent{
                 docker{
@@ -20,8 +20,7 @@ pipeline {
                     ls -lah
                 '''
             }
-        }
-      */
+     /*
         stage('test') {
             agent {
                 docker {
@@ -51,6 +50,21 @@ pipeline {
                     node_modules/.bin/serve -s build &
                     sleep 10
                     npx playwright test
+                '''
+            }
+        }
+ */
+        stage('deploy') {
+            agent{
+                docker{
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh '''
+                    npm install netlify-cli -g
+                    netlify --version
                 '''
             }
         }
