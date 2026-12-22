@@ -42,7 +42,6 @@ pipeline {
             agent {
                 docker {
                     image 'mcr.microsoft.com/playwright:v1.66.1-noble'
-                    alwaysPull false
                     reuseNode true
                 }
             }
